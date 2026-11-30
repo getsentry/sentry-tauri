@@ -1,0 +1,4 @@
+# Members of @getsentry/owners-rust-sdk: getsentry/security-as-code, rbac/env/prod-github/team/owners-rust-sdk.tf
+# Contractors are listed by handle, because a GitHub team holds only org members:
+# - @timfish (Tim Fish)
+* @getsentry/owners-rust-sdk @timfish
