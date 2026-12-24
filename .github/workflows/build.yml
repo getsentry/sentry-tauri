@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - master
+      - release/**
   pull_request:
 
 permissions:
@@ -53,6 +54,22 @@ jobs:
       - run: yarn build:ts
       - name: Check for changes
         run: git diff --exit-code -- dist || (echo "dist/ is out of date. Run 'yarn build:ts' and commit the result." && exit 1)
+
+  pack:
+    name: Pack npm package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      # dist/ is committed and the dist job checks it is up to date.
+      - run: npm pack
+      # Craft finds release artifacts by the commit SHA.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # 7.0.2
+        with:
+          name: ${{ github.sha }}
+          path: '*.tgz'
 
   example:
     name: Check example app
